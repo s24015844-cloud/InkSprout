@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. Base & Global Styles
+   ========================================================================== */
+
+* {
+    outline: none;
+}
+
+::selection {
+    @apply bg-indigo-700/20!;
+}
+
+
+:root {
+    --toastify-toast-top: 100px !important;
+}
+
+body {
+    @apply scrollbar-thin scrollbar-thumb-slate-800/60 scrollbar-track-slate-950;
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    background-color: oklch(12.9% 0.042 264.695);
+    font-family: sans-serif;
+}
+
+/* Background overlay elements */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+body::before {
+    z-index: -2;
+}
+
+body::after {
+    z-index: -10;
+    background-image:
+            linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* ==========================================================================
+   2. Utilities & Webkit Fixes
+   ========================================================================== */
+
+.modal {
+    padding-right: 0 !important;
+}
+
+body.modal-open {
+    padding-right: 0 !important;
+    overflow: auto !important;
+}
+
+/* Webkit Autofill Overrides */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: #f8fafc !important; /* slate-100 */
+    -webkit-box-shadow: 0 0 0 1000px #020617 inset !important; /* slate-950 */
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ==========================================================================
+   3. Material UI (MUI) Global Component Overrides
+   ========================================================================== */
+
+.MuiPaper-root,
+.MuiList-root {
+    @apply bg-slate-800/70! text-slate-400!;
+}
+
+.MuiSelect-select {
+    @apply rounded-xl! border! border-transparent! py-2! pe-6! outline-none!;
+}
+
+.MuiTooltip-tooltip {
+    @apply rounded-md bg-slate-800 px-3 py-1.5 text-sm font-medium text-indigo-300 shadow-lg;
+}
+
+.MuiButtonBase-root {
+    @apply text-slate-400!;
+
+    &:hover {
+        @apply bg-indigo-600/20!;
+    }
+}
+
+.MuiTypography-root.MuiFormControlLabel-label.Mui-disabled {
+    @apply text-slate-400!;
+}
+
+/* MUI Form Controls & Inputs */
+.MuiInputBase-root.MuiOutlinedInput-root {
+    & .MuiOutlinedInput-notchedOutline {
+        @apply border-slate-700!;
+    }
+
+    & .MuiInputBase-input {
+        @apply text-slate-400!;
+    }
+}
+
+/* Shared SVG Icon Colors */
+.MuiList-root .MuiSvgIcon-root,
+.MuiOutlinedInput-root .MuiSvgIcon-root,
+.MuiDataGrid-topContainer .MuiSvgIcon-root,
+.MuiDataGrid-footerContainer .MuiSvgIcon-root {
+    @apply text-slate-400!;
+}
+
+.MuiDataGrid-footerContainer .Mui-disabled .MuiSvgIcon-root {
+    @apply text-slate-400/10!;
+}
+
+/* ==========================================================================
+   4. MUI DataGrid Customization
+   ========================================================================== */
+
+.MuiDataGrid-root {
+    --DataGrid-t-header-background-base: transparent !important;
+    --DataGrid-t-color-border-base: transparent !important;
+
+    @apply rounded-none! border! border-transparent! bg-transparent! outline-none!;
+
+    /* Header & Column Layout */
+    & .MuiDataGrid-container--top [role="row"] {
+        @apply rounded-t-2xl! border-slate-700/50! bg-slate-800/60!;
+    }
+
+    & .MuiDataGrid-columnHeaders {
+        @apply border-none;
+    }
+
+    & .MuiDataGrid-columnHeader {
+        @apply border! border-transparent! text-slate-400!;
+
+        &:focus,
+        &:focus-within {
+            @apply bg-none! outline-none!;
+        }
+    }
+
+    & .MuiDataGrid-columnHeaderTitle {
+        @apply font-semibold;
+    }
+
+    & .MuiDataGrid-columnHeader--sorted .MuiDataGrid-columnHeaderTitleContainer,
+    & .MuiDataGrid-columnHeader:hover .MuiDataGrid-columnHeaderTitleContainer {
+        @apply text-indigo-400!
+    }
+
+    & .MuiDataGrid-columnSeparator {
+        @apply opacity-100!;
+    }
+
+    /* Rows & Cells */
+    & .MuiDataGrid-row {
+        @apply border-b! border-slate-800/80! bg-slate-900/50!;
+
+        &:hover {
+            @apply bg-indigo-950/10!;
+        }
+    }
+
+    & .MuiDataGrid-cell {
+        @apply border-none!;
+
+        &:focus {
+            @apply outline-indigo-500/30!;
+        }
+    }
+
+    /* Footers & Pagination */
+    & .MuiDataGrid-footerContainer {
+        @apply border-none!;
+    }
+
+    & .MuiDataGrid-columnFooter {
+        @apply border! border-slate-700/50! bg-slate-800/60! text-white!;
+    }
+
+    /* Overlay State */
+    & .MuiDataGrid-overlay {
+        @apply bg-slate-900/50! text-slate-400!;
+    }
+}
+
+.MuiTablePagination-toolbar {
+    @apply rounded-b-2xl bg-slate-800/60! text-slate-400! border-none! outline-none!;
+}
+
+/* DataGrid Popups, Panels, and Filter Forms */
+.MuiDataGrid-paper {
+    @apply rounded-md bg-slate-900/90! text-slate-400!;
+}
+
+.MuiDataGrid-columnsManagementHeader,
+.MuiDataGrid-columnsManagementFooter {
+    @apply border-slate-700!;
+}
+
+.MuiDataGrid-filterForm {
+    & .MuiInputLabel-root,
+    & .MuiInputBase-input,
+    & .MuiButtonBase-root {
+        @apply text-slate-400!;
+    }
+
+    & .MuiOutlinedInput-notchedOutline {
+        @apply border-slate-700!;
+    }
+
+    & .Mui-focused .MuiOutlinedInput-notchedOutline {
+        @apply border-slate-500!;
+    }
+}
+
+.MuiTooltip-tooltip {
+    @apply bg-slate-800! text-indigo-300! rounded-md px-3 py-1.5 text-sm font-medium shadow-lg
+}
+
+
+
+/* Image Slider*/
+
+.slick-prev:before, .slick-next:before {
+    @apply text-indigo-400!;
+}
+.slick-dots button:before{
+    @apply  opacity-100! text-indigo-400/20!;
+}
+.slick-dots li.slick-active button:before{
+    @apply text-indigo-400!;
+}
+
+
+
+
+
+.MuiSlider-valueLabel{
+ @apply text-slate-400! bg-indigo-500/70! top-11!
+}
+.MuiSlider-valueLabel::before{
+@apply text-indigo-400! -top-2;
+}
+
+
+
+
+/*class="Toastify__toast Toastify__toast-theme--dark Toastify__toast--success"*/
+
+.Toastify__toast-theme--dark{
+    --toastify-icon-color-success: #10b981;
+    --toastify-icon-color-error: #f43f5e;
+    --toastify-icon-color-info: #6366f1;
+    --toastify-icon-color-warning: #eab308;
+    @apply bg-linear-60!  from-indigo-950/90! to-slate-950/90! text-slate-400!;
+    /*@apply bg-zinc-900/50! text-slate-400!;*/
+}
+
+.Toastify__toast--success{
+    @apply text-emerald-400! bg-emerald-400!
+}
+.Toastify__toast--error{
+    @apply text-rose-400! bg-rose-400!
+}
+.Toastify__toast--warning{
+    @apply text-yellow-300! bg-yellow-400!
+}
+.Toastify__toast--info{
+    @apply text-indigo-400! bg-indigo-400!
+}
+
+.Toastify__progress-bar--success{
+    @apply bg-emerald-400!
+}
+.Toastify__progress-bar--error{
+    @apply bg-rose-400!
+}
+.Toastify__progress-bar--warning{
+    @apply bg-yellow-400!
+}
+.Toastify__progress-bar--info{
+    @apply bg-indigo-400!
+}
+
+
+.Toastify__close-button--dark{
+    @apply text-slate-400!
+}
